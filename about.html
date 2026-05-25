@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Не кинопоиск \\\ Обо мне</title>
+    <link rel="stylesheet" href="aboutStyle.css">
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← На главную</a>
+        <div class="profile-card">
+            <div class="avatar">🎬</div>
+            <h1>Романов Ярослав</h1>
+            <p>11 класс \\\ Выпускник курса <strong>"JavaScript Mastery"</strong> (ТГУ)</p>
+            <div class="badge">Будущий fullstack-разработчик</div>
+            <p>Привет! Мне нравится создавать современные веб-приложения. За время обучения я освоил основы
+                веб-разработки. Этот киносайт - мой итоговый проект, где я реализовал динамические карточки, тёмную и
+                светлую темы</p>
+            <div class="skills">
+                <span class="skill">HTML5/CSS3</span>
+                <span class="skill">JavaScript (ES6+)</span>
+                <span class="skill">Git</span>
+                <span class="skill">Figma</span>
+            </div>
+            <p>Моя цель - создавать полезные и красивые продукты, которые вдохновляют людей</p>
+            <p style="margin-top: 24px;">yaroslav@moviesite.ru / github.com/yaroslav</p>
+        </div>
+    </div>
+    <button class="theme-toggle" id="themeToggleAbout">🌙 Тёмная тема</button>
+    <script>
+        const toggle = document.getElementById('themeToggleAbout');
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                toggle.innerHTML = '☀️ Светлая тема';
+            } else {
+                document.body.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                toggle.innerHTML = '🌙 Тёмная тема';
+            }
+        }
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark') setTheme('dark');
+        else setTheme('light');
+        toggle.addEventListener('click', () => {
+            if (document.body.classList.contains('dark')) setTheme('light');
+            else setTheme('dark');
+        });
+    </script>
+</body>
+
+</html>

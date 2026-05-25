@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Не кинопоиск \\\ Главная</title>
+    <link rel="stylesheet" href="mainStyle.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">Не кинопоиск</div>
+                <div class="nav-links">
+                    <a href="#home">Главная</a>
+                    <a href="#films">Фильмы</a>
+                    <a href="#testimonials"> Ненастоящие отзывы</a>
+                    <a href="#contact">Контакты</a>
+                    <a href="about.html">Обо мне</a>
+                    <button class="theme-toggle" id="themeToggle">🌙 Тёмная</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Кино, которое вдохновляет</h1>
+                <p>Несколько фильмов в таком себе качестве. Подборки, рейтинги и личные рекомендации</p>
+                <a href="#films" class="btn">Смотреть подборку</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="advantages">
+                <div class="adv-card">
+                    <div class="emoji">🎥</div>
+                    <h3>HD качество</h3>
+                    <p>Любимые фильмы в высоком разрешении</p>
+                </div>
+                <div class="adv-card">
+                    <div class="emoji">⭐</div>
+                    <h3>Топ-250</h3>
+                    <p>Лучшие фильмы всех времён</p>
+                </div>
+                <div class="adv-card">
+                    <div class="emoji">🎬</div>
+                    <h3>Новинки</h3>
+                    <p>Еженедельное обновление</p>
+                </div>
+            </div>
+
+            <h2 id="films" class="section-title">Популярные фильмы</h2>
+            <div id="filmsContainer" class="films-grid"></div>
+            <div style="text-align: center; margin: 20px 0 40px;">
+                <button id="loadMoreBtn" class="btn">Показать ещё +</button>
+            </div>
+
+            <h2 id="testimonials" class="section-title">🎙️ Отзывы зрителей</h2>
+            <div class="testimonials">
+                <div class="testimonial">⭐ 5.0 – "Отличный сайт! Удобный поиск, много фильмов. Тёмная тема радует
+                    глаза." <br>— Анна К.</div>
+                <div class="testimonial">⭐ 4.8 – "Карточки фильмов красивые, быстро загружаются. Кнопка показать ещё
+                    работает супер." <br>— Дмитрий С.</div>
+            </div>
+
+            <h2 id="contact" class="section-title">📬 Свяжитесь с нами</h2>
+            <div class="contact-form">
+                <form id="feedbackForm">
+                    <div class="form-group"><input type="text" id="name" placeholder="Ваше имя" required></div>
+                    <div class="form-group"><input type="email" id="email" placeholder="Email" required></div>
+                    <div class="form-group"><textarea rows="4" id="message" placeholder="Ваше сообщение"
+                            required></textarea></div>
+                    <button type="submit" class="btn">Отправить</button>
+                </form>
+                <div id="formMessage" style="margin-top: 16px;"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <span>📘</span> <span>📷</span> <span>🐦</span>
+            </div>
+            <p>Никакие права не защищены</p>
+        </div>
+    </footer>
+
+    <script>
+        const allFilms = [
+            { title: "Побег из Шоушенка", year: 1994, rating: 9.3, genre: "Драма", posterEmoji: "🔓" },
+            { title: "Крёстный отец", year: 1972, rating: 9.2, genre: "Криминал", posterEmoji: "👑" },
+            { title: "Тёмный рыцарь", year: 2008, rating: 9.0, genre: "Боевик", posterEmoji: "🦇" },
+            { title: "Форрест Гамп", year: 1994, rating: 8.8, genre: "Драма", posterEmoji: "🏃" },
+            { title: "Начало", year: 2010, rating: 8.8, genre: "Фантастика", posterEmoji: "🌀" },
+            { title: "Бойцовский клуб", year: 1999, rating: 8.8, genre: "Триллер", posterEmoji: "🧼" },
+            { title: "Интерстеллар", year: 2014, rating: 8.6, genre: "Фантастика", posterEmoji: "🚀" },
+            { title: "Зелёная книга", year: 2018, rating: 8.2, genre: "Драма", posterEmoji: "🚗" },
+            { title: "Джокер", year: 2019, rating: 8.4, genre: "Триллер", posterEmoji: "🤡" },
+            { title: "1+1", year: 2011, rating: 8.5, genre: "Комедия", posterEmoji: "♿" },
+            { title: "Гладиатор", year: 2000, rating: 8.5, genre: "Боевик", posterEmoji: "⚔️" },
+            { title: "Остров проклятых", year: 2010, rating: 8.1, genre: "Детектив", posterEmoji: "🏝️" }
+        ];
+
+        let displayedCount = 6;
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const filmsContainer = document.getElementById('filmsContainer');
+
+        function renderFilms() {
+            const filmsToShow = allFilms.slice(0, displayedCount);
+            filmsContainer.innerHTML = filmsToShow.map(film => `
+            <div class="film-card">
+                <div class="film-poster">${film.posterEmoji}</div>
+                <div class="film-info">
+                    <div class="film-title">${film.title}</div>
+                    <div class="film-meta">
+                        <span>${film.year}</span>
+                        <span>${film.genre}</span>
+                        <span class="rating">⭐ ${film.rating}</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+            if (displayedCount >= allFilms.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-block';
+            }
+        }
+
+        loadMoreBtn.addEventListener('click', () => {
+            if (displayedCount + 3 <= allFilms.length) {
+                displayedCount += 3;
+            } else {
+                displayedCount = allFilms.length;
+            }
+            renderFilms();
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '☀️ Светлая';
+            } else {
+                document.body.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '🌙 Тёмная';
+            }
+        }
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else setTheme('light');
+        themeToggle.addEventListener('click', () => {
+            if (document.body.classList.contains('dark')) setTheme('light');
+            else setTheme('dark');
+        });
+
+        const form = document.getElementById('feedbackForm');
+        const formMsg = document.getElementById('formMessage');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !message) {
+                formMsg.innerHTML = '<p style="color: #e63946;">Заполните все поля</p>';
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                formMsg.innerHTML = '<p style="color: #e63946;">Введите корректный email</p>';
+                return;
+            }
+            formMsg.innerHTML = '<p style="color: #2ecc71;"> Спасибо! Но мы останемся при своем мнении). Мы пропалаченный сайт</p>';
+            form.reset();
+            setTimeout(() => formMsg.innerHTML = '', 3000);
+        });
+
+        renderFilms();
+    </script>
+</body>
+
+</html>

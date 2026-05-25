@@ -1,0 +1,115 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.3s, color 0.2s;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --text-primary: #212529;
+            --accent: #00b4d8;
+            --card-bg: #f8f9fa;
+            --border: #dee2e6;
+        }
+
+        body.dark {
+            --bg-primary: #121212;
+            --text-primary: #e9ecef;
+            --card-bg: #1e1e2e;
+            --border: #2c2c3a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 24px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 40px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .avatar {
+            font-size: 5rem;
+            background: var(--accent);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 3.5rem;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .skill {
+            background: rgba(0, 180, 216, 0.15);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--accent);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            z-index: 100;
+        }
+
+        @media (max-width: 640px) {
+            .profile-card {
+                padding: 24px;
+            }
+        }
